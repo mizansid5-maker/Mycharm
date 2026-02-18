@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+/* 💖 Romantic Animated Background */
+body{
+    background: radial-gradient(circle at top left, #ff9a9e, transparent 40%),
+                radial-gradient(circle at bottom right, #fad0c4, transparent 40%),
+                linear-gradient(135deg,#ff758c,#ff7eb3,#a18cd1,#fbc2eb);
+    background-size: 300% 300%;
+    animation: romanticBG 15s ease infinite;
+    overflow-x:hidden;
+    color:white;
+}
+
+@keyframes romanticBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* ✨ Glow Aura */
+.aurora{
+    position:fixed;
+    width:200%;
+    height:200%;
+    background:
+    radial-gradient(circle at 30% 30%,rgba(255,0,150,0.25),transparent 50%),
+    radial-gradient(circle at 70% 70%,rgba(255,100,200,0.25),transparent 50%),
+    radial-gradient(circle at 50% 50%,rgba(255,200,255,0.2),transparent 60%);
+    animation:auroraMove 20s infinite alternate ease-in-out;
+    z-index:-3;
+}
+@keyframes auroraMove{
+    from{transform:translate(-10%,-10%) scale(1);}
+    to{transform:translate(10%,10%) scale(1.1);}
+}
+
+/* Floating Hearts */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+    to{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Falling Roses */
+.rose{
+    position:fixed;
+    top:-20px;
+    font-size:20px;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Sparkles */
+.sparkle{
+    position:fixed;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:0.3;}
+    to{opacity:1;}
+}
+
+/* Entry */
+#entry{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:black;
+    z-index:5000;
+}
+.entry-btn{
+    padding:15px 30px;
+    border-radius:30px;
+    border:none;
+    background:#ff4b5c;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+/* Main */
+#main{
+    text-align:center;
+    padding:40px;
+    margin:60px auto;
+    width:90%;
+    max-width:900px;
+    border-radius:30px;
+    backdrop-filter:blur(20px);
+    background:rgba(255,255,255,0.08);
+    display:none;
+}
+
+.glow{
+    font-size:40px;
+    margin-top:20px;
+}
+
+/* Carousel */
+.carousel{
+    width:300px;
+    height:300px;
+    margin:60px auto;
+    perspective:1200px;
+    position:relative;
+}
+.carousel-inner{
+    width:100%;
+    height:100%;
+    position:absolute;
+    transform-style:preserve-3d;
+    animation:slowRotate 25s linear infinite;
+}
+@keyframes slowRotate{
+    from{transform:rotateY(0deg);}
+    to{transform:rotateY(360deg);}
+}
+.carousel-inner img{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    background:black;
+    padding:10px;
+    cursor:pointer;
+    clip-path:path("M150 280 L20 120 A80 80 0 1 1 150 60 A80 80 0 1 1 280 120 Z");
+}
+
+/* Overlay */
+#heartOverlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.95);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    visibility:hidden;
+    transition:0.6s;
+    z-index:2000;
+}
+#heartOverlay.active{
+    opacity:1;
+    visibility:visible;
+}
+#heartOverlay img{
+    max-width:90%;
+    max-height:90vh;
+    object-fit:contain;
+}
+
+.secret-btn{
+    margin-top:40px;
+    padding:15px 25px;
+    border-radius:30px;
+    border:none;
+    background:white;
+    color:#ff4b5c;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" autoplay loop muted>
+    <source src="/Lata_ji_-_Hum_tere_pyar_mein_sara_aalam_(mp3.pm).mp3" type="audio/mpeg">
+</audio>
+
+<div class="aurora"></div>
+
+<div id="entry">
+<h1>Click To Enter To Meet Someone Special 💖</h1>
+<button class="entry-btn" onclick="enterPage()">Enter My Special World ✨</button>
+</div>
+
+<div id="main">
+
+<h1 class="glow">Liliput 💖</h1>
+
+<div class="carousel">
+<div class="carousel-inner" id="carousel">
+<img src="/photo1.jpeg" onclick="showHeart(this.src)">
+<img src="/photo2.jpeg" onclick="showHeart(this.src)">
+<img src="/photo3.jpeg" onclick="showHeart(this.src)">
+<img src="/photo4.jpeg" onclick="showHeart(this.src)">
+<img src="/photo5.jpeg" onclick="showHeart(this.src)">
+</div>
+</div>
+
+<button class="secret-btn" onclick="surprise()">
+Press here if you're the most beautiful girl in the world 💌
+</button>
+
+</div>
+
+<div id="heartOverlay" onclick="closeHeart()">
+<img id="heartImg">
+</div>
+
+<script>
+
+/* 🎵 Try autoplay safely */
+window.addEventListener("load", function(){
+    const music = document.getElementById("bgMusic");
+    music.muted = false;
+    music.play().catch(()=>{});
+});
+
+/* Entry */
+function enterPage(){
+document.getElementById("entry").style.display="none";
+document.getElementById("main").style.display="block";
+
+/* Ensure music plays after interaction */
+const music = document.getElementById("bgMusic");
+music.muted = false;
+music.play();
+}
+
+/* 3D Setup */
+const carousel=document.getElementById("carousel");
+const images=carousel.querySelectorAll("img");
+const total=images.length;
+
+images.forEach((img,i)=>{
+img.style.transform=`rotateY(${i*(360/total)}deg) translateZ(400px)`;
+});
+
+/* Floating Hearts */
+setInterval(()=>{
+let h=document.createElement("div");
+h.classList.add("heart");
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(Math.random()*3+5)+"s";
+document.body.appendChild(h);
+setTimeout(()=>{h.remove();},8000);
+},800);
+
+/* Falling Roses */
+setInterval(()=>{
+let r=document.createElement("div");
+r.classList.add("rose");
+r.innerHTML="🌹";
+r.style.left=Math.random()*100+"vw";
+r.style.animationDuration=(Math.random()*3+4)+"s";
+document.body.appendChild(r);
+setTimeout(()=>{r.remove();},8000);
+},1200);
+
+/* Sparkles */
+for(let i=0;i<40;i++){
+let s=document.createElement("div");
+s.classList.add("sparkle");
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+document.body.appendChild(s);
+}
+
+/* Big Heart */
+function showHeart(src){
+document.getElementById("heartImg").src=src;
+document.getElementById("heartOverlay").classList.add("active");
+}
+function closeHeart(){
+document.getElementById("heartOverlay").classList.remove("active");
+}
+
+function surprise(){
+alert("Yes, it's YOU 😍❤️");
+}
+
+</script>
+
+</body>
+</html>
